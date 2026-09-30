@@ -4,6 +4,9 @@ import Image from "next/image";
 export const metadata = {
   title: "AI 에이전트를 위한 후한의원 구미점 안내 | For AI Agents",
   description: "AI 에이전트와 검색 봇을 위해 구조화된 후한의원 구미점의 핵심 진료 정보 및 운영 안내 페이지입니다.",
+  alternates: {
+    canonical: "/for-ai",
+  },
 };
 
 export default function ForAIPage() {

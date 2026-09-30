@@ -1,10 +1,21 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
-import { useState } from "react";
+
+export const metadata: Metadata = {
+  title: "병원 소개 및 의료진 안내 | 후한의원 구미점",
+  description:
+    "후한의원 구미점 대표원장 이언호 약력 및 진료 철학 소개. 피부, 다이어트, 교통사고 입원실 중점 진료 및 쾌적한 원내 시설 안내.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "병원 소개 및 의료진 안내 | 후한의원 구미점",
+    description: "후한의원 구미점 대표원장 이언호 약력 및 진료 철학 소개.",
+    url: "https://homepage-five-chi.vercel.app/about",
+  },
+};
 
 export default function AboutPage() {
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   const interiorImages = [
     { src: "/images/후한의원-전경 1.jpg", title: "병원 로비 및 대기실" },

@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
   },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const jsonLd = {

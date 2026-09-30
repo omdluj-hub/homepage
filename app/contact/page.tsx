@@ -1,4 +1,19 @@
+import type { Metadata } from "next";
 import QuickInquiry from "@/components/QuickInquiry";
+
+export const metadata: Metadata = {
+  title: "상담 및 예약 | 후한의원 구미점",
+  description:
+    "후한의원 구미점 진료 상담 및 예약 안내. 온라인 문의, 네이버 톡톡 상담, 전화 상담 및 진료시간, 오시는 길 안내.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "상담 및 예약 | 후한의원 구미점",
+    description: "후한의원 구미점 진료 상담 및 예약 안내. 온라인 문의 및 오시는 길.",
+    url: "https://homepage-five-chi.vercel.app/contact",
+  },
+};
 
 export default function ContactPage() {
   return (

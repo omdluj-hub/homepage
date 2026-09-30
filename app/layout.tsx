@@ -30,8 +30,16 @@ export const metadata: Metadata = {
   authors: [{ name: "후한의원 구미점" }],
   creator: "후한의원 구미점",
   metadataBase: new URL('https://homepage-five-chi.vercel.app'),
-  alternates: {
-    canonical: '/',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   icons: {
     icon: '/images/logo.gif',

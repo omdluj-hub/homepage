@@ -299,6 +299,7 @@ const MENU_STRUCTURE = [
       { name: "교통사고 치료", href: "/clinic/traffic/treatment" },
       { name: "추나요법", href: "/clinic/traffic/chuna" },
       { name: "프리미엄 입원실", href: "/clinic/traffic/room" },
+      { name: "입원예약-네이버톡톡", href: "https://talk.naver.com/profile/w0k9p0w", isExternal: true },
     ]
   },
 ];
@@ -343,6 +344,20 @@ export default function ClinicDetailPage({ params }: { params: Promise<{ slug: s
         <div className="max-w-[1440px] mx-auto px-6">
           <div className="flex items-center justify-center min-w-max gap-8 md:gap-12">
             {subMenus.map((menu: any) => {
+              if (menu.isExternal) {
+                return (
+                  <a
+                    key={menu.name}
+                    href={menu.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 my-auto text-[11px] font-bold tracking-wider text-white bg-[#03C75A] hover:bg-[#02b351] rounded-sm transition-all shadow-sm"
+                  >
+                    <span className="w-3.5 h-3.5 rounded-full bg-white text-[#03C75A] flex items-center justify-center text-[9px] font-black">N</span>
+                    <span>{menu.name}</span>
+                  </a>
+                );
+              }
               const isActive = `/clinic/${fullPath}` === menu.href;
               return (
                 <Link
@@ -417,6 +432,25 @@ export default function ClinicDetailPage({ params }: { params: Promise<{ slug: s
                       </div>
                     </div>
                   ))}
+                </div>
+
+                {/* 입원예약-네이버톡톡 CTA 버튼 */}
+                <div className="mt-14 pt-10 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-5">
+                  <a
+                    href="https://talk.naver.com/profile/w0k9p0w"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-3 bg-[#03C75A] text-white px-8 py-5 rounded-sm text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#02b351] transition-all shadow-lg hover:shadow-xl group"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-white text-[#03C75A] flex items-center justify-center text-xs font-black">
+                      N
+                    </span>
+                    <span>입원예약-네이버톡톡</span>
+                    <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform" />
+                  </a>
+                  <p className="text-xs text-gray-400 font-light leading-relaxed">
+                    실시간 잔여 병실 및 365일 입원 절차를 빠르게 1:1 상담받으실 수 있습니다.
+                  </p>
                 </div>
               </div>
             </div>

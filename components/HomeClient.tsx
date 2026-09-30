@@ -218,39 +218,62 @@ export default function HomeClient() {
             {/* 좌: 텍스트 */}
             <div className="lg:col-span-8">
 
-              {/* 로고 + 브랜드 */}
-              <div className="flex items-center gap-4 mb-10 animate-fade-in-up">
-                <div className="relative w-12 h-12 md:w-14 md:h-14">
-                  <Image src="/images/logo.gif" alt="후한의원 로고" fill className="object-contain opacity-85" />
+              {/* 로고 + 브랜드 및 지역 뱃지 (GEO & 로컬 식별) */}
+              <div className="flex flex-wrap items-center gap-3 mb-6 animate-fade-in-up">
+                <div className="flex items-center gap-3 bg-white/90 backdrop-blur-sm px-4 py-2 border border-[#e8e4df] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+                  <div className="relative w-8 h-8">
+                    <Image src="/images/logo.gif" alt="후한의원 구미점 로고" fill className="object-contain opacity-90" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-bold tracking-tight text-[#1C1917] font-serif">
+                      후한의원 구미점
+                    </span>
+                    <span className="text-[8px] font-semibold tracking-[0.25em] text-primary uppercase font-en">
+                      Gumi Branch
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span className="text-sm md:text-[15px] font-bold tracking-tight text-[#1C1917] font-serif">
-                    후한의원 구미점
-                  </span>
-                  <span className="text-[8px] font-semibold tracking-[0.3em] text-primary uppercase font-en">
-                    Gumi Branch
-                  </span>
+
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/25 text-primary text-xs font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                  <span>경북 구미 인동 · 365일 야간진료 & 입원실</span>
                 </div>
               </div>
 
-              {/* 헤드라인 */}
-              <h1 className="animate-fade-in-up reveal-delay-1 text-[clamp(2.8rem,8vw,7rem)] leading-[1.05] tracking-[-0.04em] mb-10 text-[#1C1917]">
-                A Healing Space <br />
-                <span className="font-serif italic text-primary font-light">Designed for</span>{" "}
-                <br />
-                Your Recovery
+              {/* 헤드라인 (SEO & GEO 핵심 키워드 - 정갈한 2단 대칭 구조) */}
+              <h1 className="animate-fade-in-up reveal-delay-1 mb-7 text-[#1C1917] break-keep font-serif">
+                <span className="block text-xs sm:text-sm font-sans font-semibold tracking-[0.2em] text-primary uppercase mb-3">
+                  구미 한방 피부 · 비만 · 입원 클리닉
+                </span>
+                <span className="block font-bold text-[clamp(1.75rem,3.4vw,2.85rem)] leading-[1.3] tracking-tight text-[#1C1917]">
+                  구미 <span className="text-primary font-semibold">여드름 · 여드름흉터 · 다이어트</span>
+                </span>
+                <span className="block font-bold text-[clamp(1.75rem,3.4vw,2.85rem)] leading-[1.3] tracking-tight text-[#292524] mt-1.5 sm:mt-2">
+                  <span className="text-primary font-semibold">피부미용 · 피부질환</span> · 교통사고 1인 입원실
+                </span>
               </h1>
 
-              {/* 서브카피 */}
-              <div className="animate-fade-in-up reveal-delay-2 relative pl-6 max-w-lg mb-12">
-                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary to-primary/10" />
-                <p className="text-base md:text-lg text-[#5a5450] leading-relaxed font-light break-keep">
-                  365일 쉼 없이 움직이는 당신을 위해 <br />
-                  가장 정교하고 따뜻한 치유의 공간을 제안합니다.
-                </p>
-                <p className="mt-4 text-[9px] text-[#b5b0aa] font-semibold italic uppercase tracking-[0.3em] font-en">
-                  Premium Ward & Medical Aesthetic
-                </p>
+              {/* 진료과목 바로가기 태그 (내부 링크 및 검색/사용자 최적화) */}
+              <div className="animate-fade-in-up reveal-delay-2 flex flex-wrap items-center gap-2 mb-8">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#8a8480] mr-1">
+                  진료과목:
+                </span>
+                {[
+                  { name: "여드름", href: "/clinic/skin/acne" },
+                  { name: "여드름흉터", href: "/clinic/skin/scar" },
+                  { name: "다이어트", href: "/clinic/diet/medicine" },
+                  { name: "피부미용", href: "/clinic/beauty/lifting" },
+                  { name: "피부질환", href: "/clinic/skin/seborrheic" },
+                  { name: "교통사고 입원실", href: "/clinic/traffic/room" },
+                ].map((tag, idx) => (
+                  <Link
+                    key={idx}
+                    href={tag.href}
+                    className="inline-flex items-center px-3 py-1.5 text-xs bg-white/90 hover:bg-primary hover:text-white text-[#44403c] border border-[#e8e4df] hover:border-primary transition-all duration-300 shadow-sm"
+                  >
+                    #{tag.name}
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -501,17 +524,32 @@ export default function HomeClient() {
               </div>
             </div>
 
-            <Link
-              href="/clinic/traffic/room"
-              className="inline-flex items-center gap-6 group"
-            >
-              <span className="text-[11px] font-bold tracking-[0.25em] text-white uppercase border-b border-primary/40 pb-2 group-hover:border-primary transition-all duration-300 font-en">
-                Explore Facility
-              </span>
-              <div className="w-11 h-11 border border-white/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-400">
-                <ArrowRight size={15} />
-              </div>
-            </Link>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                href="/clinic/traffic/room"
+                className="inline-flex items-center gap-6 group"
+              >
+                <span className="text-[11px] font-bold tracking-[0.25em] text-white uppercase border-b border-primary/40 pb-2 group-hover:border-primary transition-all duration-300 font-en">
+                  Explore Facility
+                </span>
+                <div className="w-11 h-11 border border-white/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-400">
+                  <ArrowRight size={15} />
+                </div>
+              </Link>
+
+              <a
+                href="https://talk.naver.com/profile/w0k9p0w"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 bg-[#03C75A] text-white px-6 py-3.5 text-[11px] font-bold tracking-wider rounded-sm hover:bg-[#02b351] transition-all shadow-md group"
+              >
+                <span className="w-4 h-4 rounded-full bg-white text-[#03C75A] flex items-center justify-center text-[10px] font-black">
+                  N
+                </span>
+                <span>입원예약-네이버톡톡</span>
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
           </div>
         </div>
 

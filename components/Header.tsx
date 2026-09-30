@@ -5,11 +5,17 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
+interface SubMenuItem {
+  name: string;
+  href: string;
+  isExternal?: boolean;
+}
+
 interface MenuItem {
   name: string;
   engName: string;
   href: string;
-  subMenus: { name: string; href: string }[];
+  subMenus: SubMenuItem[];
   isExternal?: boolean;
 }
 
@@ -75,6 +81,7 @@ const Header = () => {
         { name: "교통사고 치료", href: "/clinic/traffic/treatment" },
         { name: "추나요법", href: "/clinic/traffic/chuna" },
         { name: "프리미엄 입원실", href: "/clinic/traffic/room" },
+        { name: "입원예약-네이버톡톡", href: "https://talk.naver.com/profile/w0k9p0w", isExternal: true },
       ],
     },
     {
@@ -173,13 +180,28 @@ const Header = () => {
                       {/* 골드 좌측 라인 */}
                       <div className="absolute left-0 top-4 bottom-4 w-[2px] bg-gradient-to-b from-primary/60 via-primary/20 to-transparent" />
                       {item.subMenus.map((sub) => (
-                        <Link
-                          key={sub.name}
-                          href={sub.href}
-                          className="block px-6 py-2 text-[12.5px] font-medium text-[#5a5450] hover:text-primary hover:pl-8 transition-all duration-200"
-                        >
-                          {sub.name}
-                        </Link>
+                        sub.isExternal ? (
+                          <a
+                            key={sub.name}
+                            href={sub.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-6 py-2.5 text-[11.5px] font-bold text-[#03C75A] hover:bg-[#03C75A]/10 border-t border-gray-100 mt-1 transition-all duration-200"
+                          >
+                            <span className="w-3.5 h-3.5 rounded-full bg-[#03C75A] text-white flex items-center justify-center text-[8px] font-black">
+                              N
+                            </span>
+                            <span>{sub.name}</span>
+                          </a>
+                        ) : (
+                          <Link
+                            key={sub.name}
+                            href={sub.href}
+                            className="block px-6 py-2 text-[12.5px] font-medium text-[#5a5450] hover:text-primary hover:pl-8 transition-all duration-200"
+                          >
+                            {sub.name}
+                          </Link>
+                        )
                       ))}
                     </div>
                   )}
@@ -277,14 +299,30 @@ const Header = () => {
                 {item.subMenus.length > 0 && (
                   <div className="flex flex-wrap gap-x-3 gap-y-1.5 pl-9 border-l border-primary/20 ml-1">
                     {item.subMenus.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={() => setIsOpen(false)}
-                        className="text-[12px] font-medium text-[#8a8480] hover:text-primary transition-colors"
-                      >
-                        {sub.name}
-                      </Link>
+                      sub.isExternal ? (
+                        <a
+                          key={sub.name}
+                          href={sub.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setIsOpen(false)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#03C75A]/10 text-[11px] font-bold text-[#03C75A]"
+                        >
+                          <span className="w-3.5 h-3.5 rounded-full bg-[#03C75A] text-white flex items-center justify-center text-[7px] font-black">
+                            N
+                          </span>
+                          <span>{sub.name}</span>
+                        </a>
+                      ) : (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          onClick={() => setIsOpen(false)}
+                          className="text-[12px] font-medium text-[#8a8480] hover:text-primary transition-colors"
+                        >
+                          {sub.name}
+                        </Link>
+                      )
                     ))}
                   </div>
                 )}

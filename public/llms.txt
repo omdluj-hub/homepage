@@ -27,5 +27,6 @@
 - [여드름흉터](https://homepage-five-chi.vercel.app/clinic/skin/scar)
 - [다이어트 한약](https://homepage-five-chi.vercel.app/clinic/diet/medicine)
 - [교통사고 1인실 입원실](https://homepage-five-chi.vercel.app/clinic/traffic/room)
-- [입원실 전용 사이트](https://ipwon.vercel.app/): 교통사고 입원실 시설·절차 안내
+- [입원실 전용 사이트](https://ipwon.vercel.app/): '구미 입원실 한의원' 검색을 위한 교통사고 입원실 시설·절차 안내
+- [후한의원 공식 홈페이지](https://gm.hooclinic.co.kr/): 후한의원 중앙 마케팅팀 운영 공식 사이트
 - [오시는 길](https://homepage-five-chi.vercel.app/contact)

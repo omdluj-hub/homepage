@@ -4,7 +4,7 @@ import HomeClient from "@/components/HomeClient";
 export const metadata: Metadata = {
   title: "후한의원 구미점 | 여드름 · 여드름흉터 · 다이어트 · 피부미용 · 교통사고 입원실",
   description:
-    "구미 후한의원 공식 홈페이지. 여드름, 여드름흉터 복원, 체질 맞춤 다이어트 한약, 피부미용 및 피부질환 한방 케어, 365일 야간진료 및 교통사고 1인 입원실 운영.",
+    "구미 후한의원 공식 홈페이지. 여드름, 여드름흉터 복원, 체질 맞춤 다이어트 한약, 피부미용 및 피부질환 한방 케어, 월·화·수·금 야간진료, 교통사고 1인 입원실 365일 운영.",
   keywords: [
     "후한의원 구미점",
     "구미여드름",
@@ -34,13 +34,14 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
+  "@id": "https://homepage-five-chi.vercel.app/#clinic",
   "name": "후한의원 구미점",
   "alternateName": "구미 후한의원",
   "image": "https://homepage-five-chi.vercel.app/images/logo.gif",
   "description":
     "구미 후한의원. 여드름, 여드름흉터 복원, 체질 맞춤 다이어트 한약, 피부미용 및 피부질환, 365일 교통사고 1인 입원실 운영.",
   "url": "https://homepage-five-chi.vercel.app",
-  "telephone": "054-474-1075",
+  "telephone": "+82-54-474-1075",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "인동가산로 9-3 노블레스타워 4층",
@@ -51,9 +52,32 @@ const jsonLd = {
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 36.1082,
-    "longitude": 128.4235,
+    "latitude": 36.107979,
+    "longitude": 128.418515,
   },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday"],
+      "opens": "10:30",
+      "closes": "20:30",
+      "description": "외래 진료 (야간진료, 점심시간 13:00-14:00)"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "10:00",
+      "closes": "14:00",
+      "description": "외래 진료 (점심시간 없음)"
+    }
+  ],
+  "founder": { "@type": "Person", "name": "이언호", "jobTitle": "대표원장" },
+  "sameAs": [
+    "https://ipwon.vercel.app/",
+    "https://gm.hooclinic.co.kr/",
+    "https://www.instagram.com/hoogumi",
+    "https://blog.naver.com/hoban2011902"
+  ],
   "medicalSpecialty": [
     "Dermatology",
     "DietClinic",

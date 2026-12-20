@@ -1,0 +1,31 @@
+# 후한의원 구미점
+
+> 경상북도 구미시 인동에 있는 한의원입니다. 여드름·여드름흉터, 피부질환·피부미용, 체질 맞춤 다이어트 한약, 교통사고 치료와 프리미엄 1인실 입원실을 운영합니다.
+
+## 핵심 정보
+
+- 병원명: 후한의원 구미점 (Hoo Korean Medicine Clinic Gumi)
+- 대표원장: 이언호
+- 주소: 경상북도 구미시 인동가산로 9-3 노블레스타워 4층 (우편번호 39225)
+- 전화: 054-474-1075
+- 외래 진료: 월·화·수·금 10:30–20:30 (야간진료), 토요일 10:00–14:00 (점심시간 없음)
+- 외래 휴진: 목요일, 일요일, 공휴일
+- 입원실: 외래 휴진일과 관계없이 365일 운영
+
+## 주요 진료
+
+- 피부 클리닉: 여드름, 여드름흉터, 여드름자국, 사마귀, 지루성피부염, 안면홍조
+- 피부미용: 리프팅, 윤곽약침, 스킨부스터
+- 다이어트: 미감탕·미감스틱·미감에스·다요정 등 체질 맞춤 다이어트 한약, 비대면 상담 처방
+- 교통사고: 자동차보험 진료, 교통사고 후유증 치료, 추나요법, 프리미엄 1인실 입원실 (365일 운영)
+
+## 공식 페이지
+
+- [메인 홈페이지](https://homepage-five-chi.vercel.app/): 후한의원 구미점 전체 안내
+- [AI 안내](https://homepage-five-chi.vercel.app/for-ai): AI 에이전트와 검색 봇을 위한 구조화된 안내
+- [여드름](https://homepage-five-chi.vercel.app/clinic/skin/acne)
+- [여드름흉터](https://homepage-five-chi.vercel.app/clinic/skin/scar)
+- [다이어트 한약](https://homepage-five-chi.vercel.app/clinic/diet/medicine)
+- [교통사고 1인실 입원실](https://homepage-five-chi.vercel.app/clinic/traffic/room)
+- [입원실 전용 사이트](https://ipwon.vercel.app/): 교통사고 입원실 시설·절차 안내
+- [오시는 길](https://homepage-five-chi.vercel.app/contact)
